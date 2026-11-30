@@ -1,0 +1,27 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Spécialités - MediSecure{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Nos spécialités</h1>
+
+    <div class="row g-4">
+        {% for specialty in specialties %}
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ specialty.name }}</h5>
+                        <p class="card-text text-muted">{{ specialty.description }}</p>
+                        <p class="small mb-0">{{ specialty.doctors|length }} médecin(s)</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{{ path('app_doctors', {specialty: specialty.id}) }}" class="btn btn-outline-primary btn-sm">
+                            Voir les médecins
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

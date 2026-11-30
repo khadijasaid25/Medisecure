@@ -1,0 +1,16 @@
+<h1>Bonjour,</h1>
+
+<p>Vous avez demandé la réinitialisation de votre mot de passe MediSecure.</p>
+
+<p>
+    <a href="{{ url('app_reset_password', {token: resetToken.token}) }}">Réinitialiser mon mot de passe</a>
+</p>
+
+<p>Si le bouton ne marche pas, copiez ce lien dans votre navigateur :</p>
+<p>{{ url('app_reset_password', {token: resetToken.token}) }}</p>
+
+<p>Ce lien expirera dans 30 minutes.</p>
+
+<p>Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.</p>
+
+<p>L'équipe MediSecure</p>

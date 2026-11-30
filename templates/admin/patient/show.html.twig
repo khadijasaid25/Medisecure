@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Patient - Administration{% endblock %}
+
+{% block body %}
+    <a href="{{ path('admin_patient_index') }}" class="btn btn-link ps-0 mb-3">&larr; Retour à la liste</a>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h1 class="h4">{{ patient.firstName }} {{ patient.lastName }}
+                {% if patient.active %}
+                    <span class="badge bg-success">Actif</span>
+                {% else %}
+                    <span class="badge bg-danger">Bloqué</span>
+                {% endif %}
+            </h1>
+            <p class="mb-1">{{ patient.email }}</p>
+            <p class="mb-1 text-muted">{{ patient.phone ?: 'Téléphone non renseigné' }}</p>
+            <p class="mb-0 small text-muted">
+                Inscrit le {{ patient.createdAt|date('d/m/Y') }}
+                · {{ patient.medicalRecords|length }} document(s) déposé(s) (contenu non consultable)
+            </p>
+        </div>
+    </div>
+
+    <h2 class="h5 mb-3">Rendez-vous</h2>
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Date</th><th>Heure</th><th>Médecin</th><th>Statut</th></tr>
+                </thead>
+                <tbody>
+                    {% for a in patient.appointments %}
+                        <tr>
+                            <td>{{ a.appointmentDate|date('d/m/Y') }}</td>
+                            <td>{{ a.startTime|date('H:i') }}</td>
+                            <td>Dr {{ a.doctor.firstName }} {{ a.doctor.lastName }}</td>
+                            <td><span class="badge bg-{{ a.status.badge }}">{{ a.status.label }}</span></td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="4" class="text-center text-muted py-3">Aucun rendez-vous.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

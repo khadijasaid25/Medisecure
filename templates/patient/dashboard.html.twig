@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon espace - MediSecure{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Bonjour {{ app.user.firstName }}</h1>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 text-center">
+                <div class="card-body">
+                    <div class="display-5 fw-bold text-primary">{{ upcomingCount }}</div>
+                    <div class="text-muted">Rendez-vous à venir</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-muted">Prochain rendez-vous</h2>
+                    {% if next %}
+                        <p class="mb-0 fw-semibold">
+                            {{ next.appointmentDate|date('d/m/Y') }} à {{ next.startTime|date('H:i') }}
+                        </p>
+                        <p class="mb-0">Dr {{ next.doctor.firstName }} {{ next.doctor.lastName }}</p>
+                    {% else %}
+                        <p class="mb-0 text-muted">Aucun</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-muted">Dernier rendez-vous</h2>
+                    {% if last %}
+                        <p class="mb-0 fw-semibold">
+                            {{ last.appointmentDate|date('d/m/Y') }} à {{ last.startTime|date('H:i') }}
+                        </p>
+                        <p class="mb-0">Dr {{ last.doctor.firstName }} {{ last.doctor.lastName }}</p>
+                    {% else %}
+                        <p class="mb-0 text-muted">Aucun</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h5">Mon profil</h2>
+            <p class="mb-1">{{ app.user.firstName }} {{ app.user.lastName }}</p>
+            <p class="mb-1 text-muted">{{ app.user.email }}</p>
+            <p class="text-muted">{{ app.user.phone ?: 'Téléphone non renseigné' }}</p>
+            <a href="{{ path('patient_profile') }}" class="btn btn-outline-primary btn-sm">Modifier mon profil</a>
+            <a href="{{ path('patient_appointments') }}" class="btn btn-primary btn-sm">Mes rendez-vous</a>
+        </div>
+    </div>
+{% endblock %}

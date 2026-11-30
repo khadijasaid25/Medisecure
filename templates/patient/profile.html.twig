@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil - MediSecure{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center g-4">
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-4">Mes informations</h1>
+                {{ form_start(profileForm) }}
+                    {{ form_row(profileForm.firstName) }}
+                    {{ form_row(profileForm.lastName) }}
+                    {{ form_row(profileForm.phone) }}
+                    <p class="small text-muted">E-mail : {{ app.user.email }}</p>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                {{ form_end(profileForm) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-4">Changer le mot de passe</h2>
+                {{ form_start(passwordForm) }}
+                    {{ form_row(passwordForm.currentPassword) }}
+                    {{ form_row(passwordForm.newPassword.first) }}
+                    {{ form_row(passwordForm.newPassword.second) }}
+                    <button type="submit" class="btn btn-primary">Modifier le mot de passe</button>
+                {{ form_end(passwordForm) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

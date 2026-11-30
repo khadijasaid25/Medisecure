@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réserver - Dr {{ doctor.lastName }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <a href="{{ path('app_doctor_show', {id: doctor.id}) }}" class="btn btn-link ps-0 mb-3">&larr; Retour au profil</a>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-1">Prendre rendez-vous</h1>
+                <p class="text-muted">Dr {{ doctor.firstName }} {{ doctor.lastName }} · {{ doctor.specialty.name }}</p>
+
+                {# Étape 1 : choisir la date #}
+                <form method="get" class="row g-2 align-items-end mb-4">
+                    <div class="col-sm-8">
+                        <label for="date" class="form-label">Date</label>
+                        <input type="date" id="date" name="date" class="form-control"
+                               value="{{ date|date('Y-m-d') }}" min="{{ minDate }}">
+                    </div>
+                    <div class="col-sm-4">
+                        <button type="submit" class="btn btn-outline-primary w-100">Voir les créneaux</button>
+                    </div>
+                </form>
+
+                {# Étape 2 : choisir le créneau et le motif #}
+                {% if slots|length > 0 %}
+                    <form method="post">
+                        <input type="hidden" name="_token" value="{{ csrf_token('book_' ~ doctor.id) }}">
+                        <input type="hidden" name="date" value="{{ date|date('Y-m-d') }}">
+
+                        <label class="form-label">Créneaux disponibles le {{ date|date('d/m/Y') }}</label>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            {% for slot in slots %}
+                                <input type="radio" class="btn-check" name="time" id="slot{{ loop.index }}"
+                                       value="{{ slot }}" required>
+                                <label class="btn btn-outline-primary" for="slot{{ loop.index }}">{{ slot }}</label>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="reason" class="form-label">Motif de la consultation</label>
+                            <textarea id="reason" name="reason" class="form-control" rows="3"
+                                      maxlength="1000" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Confirmer la réservation</button>
+                    </form>
+                {% else %}
+                    <div class="alert alert-info mb-0">Aucun créneau disponible ce jour-là. Essaie une autre date.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

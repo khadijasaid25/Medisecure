@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - Administration{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Tableau de bord administrateur</h1>
+
+    <div class="row g-3 mb-4">
+        {% set cards = [
+            ['Patients', counters.patients, 'primary'],
+            ['Médecins', counters.doctors, 'primary'],
+            ['Spécialités', counters.specialties, 'primary'],
+            ['Rendez-vous', counters.appointments, 'dark'],
+            ['En attente', counters.pending, 'warning'],
+            ['Confirmés', counters.confirmed, 'success'],
+            ['Annulés', counters.cancelled, 'secondary']
+        ] %}
+        {% for c in cards %}
+            <div class="col-6 col-md-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body text-center">
+                        <div class="display-6 fw-bold text-{{ c[2] }}">{{ c[1] }}</div>
+                        <div class="text-muted">{{ c[0] }}</div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6">Rendez-vous par mois</h2>
+                    <canvas id="chartMonths"
+                            data-labels="{{ monthLabels|json_encode|e('html_attr') }}"
+                            data-values="{{ monthValues|json_encode|e('html_attr') }}"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6">Par spécialité</h2>
+                    <canvas id="chartSpecialties"
+                            data-labels="{{ specialtyLabels|json_encode|e('html_attr') }}"
+                            data-values="{{ specialtyValues|json_encode|e('html_attr') }}"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6">Par statut</h2>
+                    <canvas id="chartStatus"
+                            data-labels="{{ statusLabels|json_encode|e('html_attr') }}"
+                            data-values="{{ statusValues|json_encode|e('html_attr') }}"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white fw-bold">Derniers rendez-vous</div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Patient</th>
+                        <th>Médecin</th>
+                        <th>Statut</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in latest %}
+                        <tr>
+                            <td>{{ a.appointmentDate|date('d/m/Y') }} {{ a.startTime|date('H:i') }}</td>
+                            <td>{{ a.patient.firstName }} {{ a.patient.lastName }}</td>
+                            <td>Dr {{ a.doctor.firstName }} {{ a.doctor.lastName }}</td>
+                            <td><span class="badge text-bg-secondary">{{ a.status.label() }}</span></td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" href="{{ path('admin_appointment_show', {id: a.id}) }}">Détail</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5" class="text-center text-muted py-3">Aucun rendez-vous.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="list-group">
+        <a class="list-group-item list-group-item-action" href="{{ path('admin_specialty_index') }}">Gérer les spécialités</a>
+        <a class="list-group-item list-group-item-action" href="{{ path('admin_doctor_index') }}">Gérer les médecins</a>
+        <a class="list-group-item list-group-item-action" href="{{ path('admin_appointment_index') }}">Gérer les rendez-vous</a>
+        <a class="list-group-item list-group-item-action" href="{{ path('admin_patient_index') }}">Gérer les patients</a>
+        <a class="list-group-item list-group-item-action" href="{{ path('admin_document_index') }}">Documents (métadonnées)</a>
+        <a class="list-group-item list-group-item-action" href="{{ path('admin_audit_index') }}">Journal d'audit</a>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="{{ asset('js/dashboard.js') }}"></script>
+{% endblock %}

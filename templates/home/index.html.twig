@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - MediSecure{% endblock %}
+
+{% block body %}
+    <div class="p-5 mb-5 bg-primary text-white rounded-3">
+        <h1 class="display-5 fw-bold">MediSecure</h1>
+        <p class="fs-5">Réservez vos rendez-vous médicaux en ligne, en toute sécurité.</p>
+
+        <form method="get" action="{{ path('app_doctors') }}" class="row g-2 mt-3">
+            <div class="col-md-5">
+                <input type="text" name="name" class="form-control form-control-lg" placeholder="Nom du médecin">
+            </div>
+            <div class="col-md-4">
+                <select name="specialty" class="form-select form-select-lg">
+                    <option value="">Toutes les spécialités</option>
+                    {% for specialty in specialties %}
+                        <option value="{{ specialty.id }}">{{ specialty.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-light btn-lg w-100">Rechercher</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h3 mb-0">Nos spécialités</h2>
+        <a href="{{ path('app_specialties') }}">Tout voir</a>
+    </div>
+    <div class="row g-3 mb-5">
+        {% for specialty in specialties %}
+            <div class="col-6 col-md-4 col-lg-2">
+                <a href="{{ path('app_doctors', {specialty: specialty.id}) }}"
+                   class="card text-center text-decoration-none h-100 shadow-sm">
+                    <div class="card-body">
+                        <div class="fw-semibold">{{ specialty.name }}</div>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h3 mb-0">Nos médecins</h2>
+        <a href="{{ path('app_doctors') }}">Tout voir</a>
+    </div>
+    <div class="row g-4 mb-5">
+        {% for doctor in doctors %}
+            <div class="col-sm-6 col-lg-3">
+                {% include 'doctor/_card.html.twig' %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mb-4">
+        <a href="{{ path('app_doctors') }}" class="btn btn-primary btn-lg">Prendre rendez-vous</a>
+    </div>
+{% endblock %}

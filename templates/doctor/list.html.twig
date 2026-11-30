@@ -1,0 +1,48 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos médecins - MediSecure{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Trouver un médecin</h1>
+
+    <form method="get" action="{{ path('app_doctors') }}" class="card card-body shadow-sm mb-4">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label for="name" class="form-label">Nom</label>
+                <input type="text" id="name" name="name" value="{{ name }}" class="form-control" placeholder="Ex : Ben Ali">
+            </div>
+            <div class="col-md-3">
+                <label for="specialty" class="form-label">Spécialité</label>
+                <select id="specialty" name="specialty" class="form-select">
+                    <option value="">Toutes</option>
+                    {% for specialty in specialties %}
+                        <option value="{{ specialty.id }}" {{ selectedSpecialty == specialty.id ? 'selected' : '' }}>
+                            {{ specialty.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="location" class="form-label">Localisation</label>
+                <input type="text" id="location" name="location" value="{{ location }}" class="form-control" placeholder="Ex : Tunis">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+            </div>
+        </div>
+    </form>
+
+    {% if doctors|length > 0 %}
+        <p class="text-muted">{{ doctors|length }} médecin(s) trouvé(s)</p>
+        <div class="row g-4">
+            {% for doctor in doctors %}
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    {% include 'doctor/_card.html.twig' %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">Aucun médecin ne correspond à votre recherche.</div>
+    {% endif %}
+{% endblock %}

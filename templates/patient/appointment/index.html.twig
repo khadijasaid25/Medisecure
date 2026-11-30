@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes rendez-vous - MediSecure{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Mes rendez-vous</h1>
+
+    <h2 class="h4 mb-3">À venir</h2>
+    {% if upcoming|length > 0 %}
+        <div class="card shadow-sm mb-5">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Heure</th>
+                            <th>Médecin</th>
+                            <th>Statut</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in upcoming %}
+                            <tr>
+                                <td>{{ appointment.appointmentDate|date('d/m/Y') }}</td>
+                                <td>{{ appointment.startTime|date('H:i') }}</td>
+                                <td>
+                                    Dr {{ appointment.doctor.firstName }} {{ appointment.doctor.lastName }}
+                                    <div class="small text-muted">{{ appointment.doctor.specialty.name }}</div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-{{ appointment.status.badge }}">{{ appointment.status.label }}</span>
+                                </td>
+                                <td class="text-end">
+                                    {% if is_granted('APPOINTMENT_CANCEL', appointment) %}
+                                        <form method="post"
+                                              action="{{ path('patient_appointment_cancel', {id: appointment.id}) }}"
+                                              data-confirm="Annuler ce rendez-vous ?">
+                                            <input type="hidden" name="_token"
+                                                   value="{{ csrf_token('cancel_' ~ appointment.id) }}">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Annuler</button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info mb-5">
+            Aucun rendez-vous à venir.
+            <a href="{{ path('app_doctors') }}">Trouver un médecin</a>
+        </div>
+    {% endif %}
+
+    <h2 class="h4 mb-3">Historique</h2>
+    {% if history|length > 0 %}
+        <div class="card shadow-sm">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Heure</th>
+                            <th>Médecin</th>
+                            <th>Motif</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in history %}
+                            <tr>
+                                <td>{{ appointment.appointmentDate|date('d/m/Y') }}</td>
+                                <td>{{ appointment.startTime|date('H:i') }}</td>
+                                <td>Dr {{ appointment.doctor.firstName }} {{ appointment.doctor.lastName }}</td>
+                                <td class="small text-muted">{{ appointment.reason }}</td>
+                                <td>
+                                    <span class="badge bg-{{ appointment.status.badge }}">{{ appointment.status.label }}</span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <p class="text-muted">Pas encore d'historique.</p>
+    {% endif %}
+{% endblock %}

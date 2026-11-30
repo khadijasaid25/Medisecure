@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail du rendez-vous - Administration{% endblock %}
+
+{% block body %}
+    <a href="{{ path('admin_appointment_index') }}" class="btn btn-link ps-0 mb-3">&larr; Retour à la liste</a>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h1 class="h4 mb-3">Rendez-vous n° {{ appointment.id }}
+                <span class="badge bg-{{ appointment.status.badge }}">{{ appointment.status.label }}</span>
+            </h1>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Date</dt>
+                <dd class="col-sm-9">{{ appointment.appointmentDate|date('d/m/Y') }}, de {{ appointment.startTime|date('H:i') }} à {{ appointment.endTime|date('H:i') }}</dd>
+                <dt class="col-sm-3">Patient</dt>
+                <dd class="col-sm-9">{{ appointment.patient.firstName }} {{ appointment.patient.lastName }} ({{ appointment.patient.email }})</dd>
+                <dt class="col-sm-3">Médecin</dt>
+                <dd class="col-sm-9">Dr {{ appointment.doctor.firstName }} {{ appointment.doctor.lastName }}, {{ appointment.doctor.specialty.name }}</dd>
+                <dt class="col-sm-3">Motif</dt>
+                <dd class="col-sm-9">{{ appointment.reason }}</dd>
+                <dt class="col-sm-3">Créé le</dt>
+                <dd class="col-sm-9">{{ appointment.createdAt|date('d/m/Y H:i') }}</dd>
+            </dl>
+        </div>
+    </div>
+{% endblock %}

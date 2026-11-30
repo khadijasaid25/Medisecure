@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes documents - MediSecure{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Mes documents</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Ajouter un document</h2>
+                    {{ form_start(form) }}
+                        {{ form_row(form.title) }}
+                        {{ form_row(form.description) }}
+                        {{ form_row(form.file) }}
+                        <button type="submit" class="btn btn-primary w-100">Envoyer</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Titre</th>
+                                <th>Date</th>
+                                <th>Taille</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in records %}
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">{{ record.title }}</div>
+                                        <div class="small text-muted">{{ record.description }}</div>
+                                    </td>
+                                    <td>{{ record.uploadedAt|date('d/m/Y') }}</td>
+                                    <td>{{ (record.fileSize / 1024)|round }} Ko</td>
+                                    <td class="text-end">
+                                        <a href="{{ path('patient_document_download', {id: record.id}) }}"
+                                           class="btn btn-sm btn-outline-primary">Télécharger</a>
+                                        <form method="post"
+                                              action="{{ path('patient_document_delete', {id: record.id}) }}"
+                                              class="d-inline"
+                                              data-confirm="Supprimer ce document ?">
+                                            <input type="hidden" name="_token"
+                                                   value="{{ csrf_token('delete_record_' ~ record.id) }}">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">Aucun document.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

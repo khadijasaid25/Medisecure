@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dr {{ doctor.firstName }} {{ doctor.lastName }} - MediSecure{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_doctors') }}" class="btn btn-link ps-0 mb-3">&larr; Retour à la liste</a>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    {% if doctor.photo %}
+                        <img src="{{ asset('uploads/doctors/' ~ doctor.photo) }}"
+                             alt="Photo du Dr {{ doctor.lastName }}"
+                             class="rounded-circle mb-3" width="150" height="150" style="object-fit: cover;">
+                    {% else %}
+                        <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width: 150px; height: 150px; font-size: 3rem;">
+                            {{ doctor.firstName|first|upper }}{{ doctor.lastName|first|upper }}
+                        </div>
+                    {% endif %}
+                    <h2 class="h4">Dr {{ doctor.firstName }} {{ doctor.lastName }}</h2>
+                    <span class="badge bg-info text-dark">{{ doctor.specialty.name }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h3 class="h5">À propos</h3>
+                    <p>{{ doctor.description }}</p>
+
+                    <h3 class="h5 mt-4">Cabinet</h3>
+                    <ul class="list-unstyled">
+                        <li>📍 {{ doctor.address }}</li>
+                        <li>📞 {{ doctor.phone }}</li>
+                        <li>✉️ {{ doctor.email }}</li>
+                    </ul>
+
+                    <h3 class="h5 mt-4">Horaires de consultation</h3>
+                    <p>
+                        De {{ doctor.consultationStartTime|date('H:i') }}
+                        à {{ doctor.consultationEndTime|date('H:i') }}
+                        (créneaux de {{ doctor.slotDuration }} minutes)
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm" id="reservation">
+                <div class="card-body">
+                    <h3 class="h5">Prendre rendez-vous</h3>
+                    {% if is_granted('ROLE_PATIENT') %}
+                        <a href="{{ path('app_booking', {id: doctor.id}) }}" class="btn btn-primary">Réserver un créneau</a>
+                    {% else %}
+                        <p class="text-muted">Connecte-toi pour réserver.</p>
+                        <a href="{{ path('app_login') }}" class="btn btn-primary">Se connecter</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
